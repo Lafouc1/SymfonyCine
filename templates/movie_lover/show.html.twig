@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MovieLover{% endblock %}
+
+{% block body %}
+    <h1>MovieLover</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ movie_lover.id }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ movie_lover.email }}</td>
+            </tr>
+            <tr>
+                <th>Roles</th>
+                <td>{{ movie_lover.roles ? movie_lover.roles|json_encode : '' }}</td>
+            </tr>
+            <tr>
+                <th>Password</th>
+                <td>{{ movie_lover.password }}</td>
+            </tr>
+            <tr>
+                <th>Firstname</th>
+                <td>{{ movie_lover.firstname }}</td>
+            </tr>
+            <tr>
+                <th>Lastname</th>
+                <td>{{ movie_lover.lastname }}</td>
+            </tr>
+            <tr>
+                <th>Created_at</th>
+                <td>{{ movie_lover.createdAt ? movie_lover.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Updated_at</th>
+                <td>{{ movie_lover.updatedAt ? movie_lover.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_movie_lover_index') }}">back to list</a>
+
+    <a href="{{ path('app_movie_lover_edit', {'id': movie_lover.id}) }}">edit</a>
+
+    {{ include('movie_lover/_delete_form.html.twig') }}
+{% endblock %}

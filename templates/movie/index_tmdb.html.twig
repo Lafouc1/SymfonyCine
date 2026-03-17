@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Movies TMDB : {{ query|default('') }}{% endblock %}
+
+{% block body %}
+    <h1>Movie TMDB index</h1>
+    </form>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Original_title</th>
+                <th>Title</th>
+                <th>Overview</th>
+                <th>Poster_path</th>
+                <th>Release date</th>
+                <th>Created at</th>
+                <th>Updated at</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for movie in movies %}
+            <tr>
+                <td>{{ movie.id }}</td>
+                <td>{{ movie.originalTitle|default('No original title') }}</td>
+                <td>{{ movie.title }}</td>
+                <td>{{ movie.overview }}</td>
+                <td><img src="{{ movie.posterPath|default('No poster path') }}" alt="Poster" class="img-fluid"></td>
+                <td>{{ movie.release_date is defined and movie.release_date ? movie.release_date|date('Y-m-d') : 'No release date' }}</td>
+                <td>{{ movie.created_at is defined and movie.created_at ? movie.created_at|date('Y-m-d H:i:s') : 'No creation date' }}</td>
+                <td>{{ movie.updated_at is defined and movie.updated_at ? movie.updated_at|date('Y-m-d H:i:s') : 'No update date' }}</td>
+                <td>
+
+                    {#4. Enregistrer les données du film sélectionné en base de données lorsque l'utilisateur clique sur "Ajouter en local"#}
+                        <li><a class="btn btn-primary"  href="{{ path('app_movie_add_local', {'id': movie.id}) }}">Add local</a></li>
+
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

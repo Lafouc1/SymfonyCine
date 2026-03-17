@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New MovieLover{% endblock %}
+
+{% block body %}
+    <h1>Create new MovieLover</h1>
+
+    {{ include('movie_lover/_form.html.twig') }}
+
+    <a href="{{ path('app_movie_lover_index') }}">back to list</a>
+{% endblock %}

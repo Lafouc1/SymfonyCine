@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        {% if is_granted('ROLE_ADMIN') %}
+            <h1>Welcome, {{ app.user.firstname }} {{ app.user.lastname }}!</h1>
+            <ul class="mt-4">
+                <li><a class="btn btn-primary" href="{{ path('app_movie_index') }}">Movies</a></li>
+                <li><a class="btn btn-success" href="{{ path('app_movie_lover_index') }}">MovieLovers</a></li>
+                <li><a class="btn btn-info" href="{{ path('app_rating_index') }}">Ratings</a></li>
+                <li><a class="btn btn-danger" href="{{ path('app_logout') }}">Logout</a></li>
+            </ul>
+        {% elseif app.user %}
+            <h1>Welcome, {{ app.user.firstname }} {{ app.user.lastname }}!</h1>
+            <ul class="mt-4">
+                <li><a class="btn btn-primary" href="{{ path('app_movie_index') }}">Movies</a></li>
+                <li><a class="btn btn-info" href="{{ path('app_rating_index') }}">Ratings</a></li>
+                <li><a class="btn btn-danger" href="{{ path('app_logout') }}">Logout</a></li>
+            </ul>
+        {% else %}
+            <h1>Welcome to SymfonyCine!</h1>
+            <div class="mt-4">
+                <p>Have an account? <a href="{{ path('app_login') }}">login</a></p>
+                <p>No account yet? working in progress...</p>
+
+            <li><a class="btn btn-primary" href="{{ path('app_movie_index') }}">Movies</a></li>
+        </ul>      
+        {% endif %}
+    </div>
+{% endblock %}
