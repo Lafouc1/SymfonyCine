@@ -110,7 +110,7 @@ final class MovieController extends AbstractController
         $movie->setTitle($movieData['title']);
         $movie->setOriginalTitle($movieData['original_title']);
         $movie->setOverview($movieData['overview']);
-        $movie->setPosterPath('https://image.tmdb.org/t/p/w500' . $movieData['poster_path']);
+        $movie->setPosterPath($_ENV["TMDB_URL"] . $movieData['poster_path']);
         $movie->setReleaseDate(new \DateTime($movieData['release_date']));
         $movie->setCreatedAt(new \DateTime());
         $movie->setUpdatedAt(new \DateTime());

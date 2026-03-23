@@ -14,7 +14,7 @@ class Rating
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?int $rating = null;
+    private ?string $rating = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $created_at = null;
@@ -29,17 +29,20 @@ class Rating
     #[ORM\ManyToOne(inversedBy: 'ratings')]
     private ?MovieLover $MovieLover = null;
 
+    #[ORM\Column]
+    private ?int $note = null;
+
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getRating(): ?int
+    public function getRating(): ?string
     {
         return $this->rating;
     }
 
-    public function setRating(int $rating): static
+    public function setRating(string $rating): static
     {
         $this->rating = $rating;
 
@@ -92,5 +95,29 @@ class Rating
         $this->MovieLover = $MovieLover;
 
         return $this;
+    }
+
+    public function getNote(): ?int
+    {
+        return $this->note;
+    }
+
+    public function setNote(int $note): static
+    {
+        $this->note = $note;
+
+        return $this;
+    }
+
+    #ORM\PrePersist
+    public function setCreatedAtValue(): void
+    {
+        $this->created_at = new \DateTimeImmutable();
+    }
+
+    #ORM\PreUpdate
+    public function setUpdatedAtValue(): void
+    {
+        $this->updated_at = new \DateTimeImmutable();
     }
 }

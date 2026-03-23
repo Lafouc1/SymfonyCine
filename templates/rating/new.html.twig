@@ -3,9 +3,49 @@
 {% block title %}New Rating{% endblock %}
 
 {% block body %}
-    <h1>Create new Rating</h1>
+{{ form_start(form) }}
+    {# Bloc de la Note (Stars) #}
+        <div class="rating-box">
+            <label class="main-label">RATINGS</label>
 
-    {{ include('rating/_form.html.twig') }}
+
+        {# Bloc du Titre #}
+        <div class="form-field">
+            {{ form_label(form.Movie, 'Review Title') }}
+            {{ form_widget(form.Movie) }}
+            {{ form_errors(form.Movie) }}
+        </div>
+
+        {# Bloc des utilisateurs #}
+        <div class="form-field">
+            {{ form_label(form.MovieLover, 'User') }}
+            {{ form_widget(form.MovieLover) }}
+            {{ form_errors(form.MovieLover) }}
+        </div>
+
+        {#Bloc de commentaire #}
+        <div class="form-field">
+            {{ form_label(form.rating, 'Your Comment') }}
+            {{ form_widget(form.rating) }}
+            {{ form_errors(form.rating) }}
+        </div>
+
+        <div class="star-rating">
+        {# On boucle sur les choix du champ 'note' générés par Symfony #}
+            {% for child in form.note %}
+            {{ form_widget(child) }}
+            {{ form_label(child) }}
+            {% endfor %}
+        </div>  
+
+            {{ form_errors(form.note) }}
+
+        </div>
+
+            <button type="submit" class="submit-review-btn">Post My Review</button>
+
+{{ form_end(form) }}
+
 
     <a href="{{ path('app_rating_index') }}">back to list</a>
 {% endblock %}

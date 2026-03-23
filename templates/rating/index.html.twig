@@ -1,14 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Rating index{% endblock %}
+{% block title %}Ratings{% endblock %}
 
 {% block body %}
-    <h1>Rating index</h1>
+    <h1>Ratings</h1>
 
     <table class="table">
         <thead>
             <tr>
                 <th>Id</th>
+                <th>Movie</th>
+                <th>MovieLover</th>
+                <th>Note</th>
                 <th>Rating</th>
                 <th>Created_at</th>
                 <th>Updated_at</th>
@@ -19,13 +22,22 @@
         {% for rating in ratings %}
             <tr>
                 <td>{{ rating.id }}</td>
+                <td><img src="{{ rating.Movie.posterPath|default('No poster path') }}" alt="Poster" class="img-fluid" style="max-width: 300px; height: auto;"></td>   
+                <td>{{ rating.MovieLover.firstname }}</td>
+                <td>{{ rating.note }}</td>
                 <td>{{ rating.rating }}</td>
                 <td>{{ rating.createdAt ? rating.createdAt|date('Y-m-d H:i:s') : '' }}</td>
                 <td>{{ rating.updatedAt ? rating.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+
                 <td>
-                    <a class="btn btn-primary" href="{{ path('app_rating_show', {'id': rating.id}) }}">show</a>
-                    <a class="btn btn-primary" href="{{ path('app_rating_edit', {'id': rating.id}) }}">edit</a>
+                    <a class="btn btn-cine-CRUD" href="{{ path('app_rating_show', {'id': rating.id}) }}">show</a>
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a class="btn btn-cine-CRUD" href="{{ path('app_rating_edit', {'id': rating.id}) }}">edit</a>
+                    {{ include('rating/_delete_form.html.twig') }}
                 </td>
+                {% endif %}
+
             </tr>
         {% else %}
             <tr>
@@ -35,5 +47,5 @@
         </tbody>
     </table>
 
-    <a class="btn btn-primary" href="{{ path('app_rating_new') }}">Create new</a>
+    <a class="btn btn-cine-CRUD" href="{{ path('app_rating_new') }}">Create new</a>
 {% endblock %}

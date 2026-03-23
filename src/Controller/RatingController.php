@@ -26,6 +26,8 @@ final class RatingController extends AbstractController
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $rating = new Rating();
+        $rating->setCreatedAt(new \DateTimeImmutable()); // On définit la date de création lors de la création d'une nouvelle note
+        $rating->setUpdatedAt(new \DateTimeImmutable()); // On définit la date de mise à jour lors de la création d'une nouvelle note
         $form = $this->createForm(Rating1Type::class, $rating);
         $form->handleRequest($request);
 
@@ -78,4 +80,5 @@ final class RatingController extends AbstractController
 
         return $this->redirectToRoute('app_rating_index', [], Response::HTTP_SEE_OTHER);
     }
+        
 }

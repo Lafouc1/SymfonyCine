@@ -3,8 +3,18 @@
 {% block title %}Movies TMDB : {{ query|default('') }}{% endblock %}
 
 {% block body %}
-    <h1>Movie TMDB index</h1>
+    <h1>Movies TMDB </h1>
+
+    <form method="get" action="{{ path('app_movie_search_tmdb') }}">
+        <label for="query">Looking for a film on TMDB</label>
+        <input type="text" value="{{ query|default('') }}" name="query" id="movie_input" class="form-control" placeholder="Name of the film..." >
+        <button class="btn btn-lg btn-cine-submit" type="submit">Submit</button>
     </form>
+
+
+    <a href="{{ path('app_movie_index') }}">Back to Movies</a>
+
+
     <table class="table">
         <thead>
             <tr>
@@ -14,8 +24,6 @@
                 <th>Overview</th>
                 <th>Poster_path</th>
                 <th>Release date</th>
-                <th>Created at</th>
-                <th>Updated at</th>
                 <th>actions</th>
             </tr>
         </thead>
@@ -23,13 +31,11 @@
         {% for movie in movies %}
             <tr>
                 <td>{{ movie.id }}</td>
-                <td>{{ movie.originalTitle|default('No original title') }}</td>
+                <td>{{ movie.original_title|default('No original title') }}</td>
                 <td>{{ movie.title }}</td>
                 <td>{{ movie.overview }}</td>
                 <td><img src="{{ movie.posterPath|default('No poster path') }}" alt="Poster" class="img-fluid"></td>
                 <td>{{ movie.release_date is defined and movie.release_date ? movie.release_date|date('Y-m-d') : 'No release date' }}</td>
-                <td>{{ movie.created_at is defined and movie.created_at ? movie.created_at|date('Y-m-d H:i:s') : 'No creation date' }}</td>
-                <td>{{ movie.updated_at is defined and movie.updated_at ? movie.updated_at|date('Y-m-d H:i:s') : 'No update date' }}</td>
                 <td>
 
                     {#4. Enregistrer les données du film sélectionné en base de données lorsque l'utilisateur clique sur "Ajouter en local"#}

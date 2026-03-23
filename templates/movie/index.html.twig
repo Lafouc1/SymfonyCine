@@ -1,47 +1,54 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Movie index{% endblock %}
+{% block title %}Movies{% endblock %}
 
 {% block body %}
-    <h1>Movie index</h1>
+    <h1>Movies</h1>
     {% if is_granted('ROLE_ADMIN') %}
 
     <form method="get" action="{{ path('app_movie_search_tmdb') }}">
         <label for="query">Looking for a film on TMDB</label>
         <input type="text" value="{{ query|default('') }}" name="query" id="movie_input" class="form-control" placeholder="Name of the film..." >
-        <button class="btn btn-lg btn-primary" type="submit">Submit</button>
+        <button class="btn btn-lg btn-cine-submit" type="submit">Submit</button>
     </form>
     {% endif %}
 
     <form method="get" action="{{ path('app_movie_search') }}" class="mt-4">
         <label for="local_query">Looking for a film in the local database</label>
         <input type="text" value="{{ localQuery|default('') }}" name="local_query" id="local_query" class="form-control" placeholder="Name of the film..." >
-        <button class="btn btn-lg btn-primary" type="submit">Submit</button>
+        <button class="btn btn-lg btn-cine-submit" type="submit">Submit</button>
     </form>
 
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('app_movie_new') }}" class="btn btn-cine-CRUD mt-3">Create new</a>
+    {% endif %}
 
     <table class="table">
         <thead>
             <tr>
                 <th>Id</th>
+                <th>Original_title</th>
                 <th>Title</th>
                 <th>Overview</th>
                 <th>Poster_path</th>
-                <th>actions</th>
+                <th>Release_date</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
         {% for movie in movies %}
             <tr>
                 <td>{{ movie.id }}</td>
+                <td>{{ movie.originalTitle }}</td>
                 <td>{{ movie.title }}</td>
                 <td>{{ movie.overview }}</td>
                 <td><img src="{{ movie.posterPath|default('No poster path') }}" alt="Poster" class="img-fluid"></td>
+                <td>{{ movie.releaseDate ? movie.releaseDate|date('Y-m-d') : 'No release date' }}</td>
                 <td>
+
                     {% if is_granted('ROLE_ADMIN') %}
-                        <a class="btn btn-primary"href="{{ path('app_movie_new') }}">Create new</a>
-                        <a class="btn btn-primary" href="{{ path('app_movie_show', {'id': movie.id}) }}">show</a>
-                        <a class="btn btn-primary" href="{{ path('app_movie_edit', {'id': movie.id}) }}">edit</a>
+                        <a class="btn btn-cine-CRUD" href="{{ path('app_movie_show', {'id': movie.id}) }}">show</a>
+                        <a class="btn btn-cine-CRUD" href="{{ path('app_movie_edit', {'id': movie.id}) }}">edit</a>
 
                         {% if app.request.attributes.get('_route') == 'app_movie_index' %}
                             {{ include('movie/_delete_form.html.twig') }}
@@ -50,7 +57,7 @@
                     {% endif %}
 
                     {% if is_granted('ROLE_USER') and not is_granted('ROLE_ADMIN') %} 
-                        <a class="btn btn-primary" href="{{ path('app_rating_new', {'id': movie.id}) }}">Add a rating</a>
+                        <a class="btn btn-cine-CRUD" href="{{ path('app_rating_new', {'id': movie.id}) }}">Add a rating</a>
                     {% endif %}
                 </td>
             </tr>

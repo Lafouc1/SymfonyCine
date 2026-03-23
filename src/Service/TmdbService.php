@@ -22,25 +22,36 @@ $this->TMDBToken = $token;
 * @param string $term
 * @return array
 */
-public function search( string $term ): array
+public function search(string $term): array
 {
-$ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, 'https://api.themoviedb.org/3/search/movie?api_key=' . $this->TMDBApiKey . "&query=" . $term . "&language=fr");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-$resultat_curl = curl_exec($ch);
-// On transforme le résultat de cURL en un objet JSON utilisable
-$json = json_decode ( $resultat_curl );
-//var_dump('https://api.themoviedb.org/3/search/movie?api_key=' . $this->themoviedbApiKey ."&query=" . $term);
+    // 1. Sécuriser le terme de recherche (gère les espaces et caractères spéciaux)
+    $term = urlencode(trim($term));
+    
+    $ch = curl_init();
+    // Utilisation du Token (plus moderne) au lieu de l'API Key dans l'URL pour être cohérent
+    curl_setopt($ch, CURLOPT_URL, 'https://api.themoviedb.org/3/search/movie?query=' . $term . '&language=en-US');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        "Authorization: Bearer " . $this->TMDBToken,
+        "accept: application/json"
+    ]);
 
-// Ajout du chemin complet pour les affiches
-foreach ($json->results as $item) {
-    if (isset($item->poster_path) && $item->poster_path) {
-        $item->posterPath = 'https://image.tmdb.org/t/p/w500' . $item->poster_path;
+    $resultat_curl = curl_exec($ch);
+    $json = json_decode($resultat_curl);
+
+    // 2. LA SÉCURITÉ : On vérifie si $json existe ET si la propriété results existe
+    if (!$json || !isset($json->results)) {
+        return []; // On renvoie un tableau vide au lieu de faire planter le site
     }
-}
 
-// Renvoi du JSON
-return $json->results;
+    foreach ($json->results as $item) {
+        // ... (ton code de formatage d'image reste le même)
+        $item->posterPath = ($item->poster_path) 
+            ? 'https://image.tmdb.org/t/p/w500' . $item->poster_path 
+            : 'https://tse1.mm.bing.net/th/id/OIP...';
+    }
+
+    return $json->results;
 }
 /**
 * Recherche de films à partir d'un identifiant donné (int)
@@ -50,7 +61,7 @@ return $json->results;
 */
 public function searchById( int $id ): array
 {
-$endpoint = "https://api.themoviedb.org/3/movie/" . $id . "?language=fr-FR";
+$endpoint = "https://api.themoviedb.org/3/movie/" . $id . "?language=en-US";
 $ch = curl_init();
 curl_setopt_array($ch, [
 CURLOPT_URL => $endpoint,

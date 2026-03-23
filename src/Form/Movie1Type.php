@@ -15,7 +15,13 @@ class Movie1Type extends AbstractType
             ->add('original_title')
             ->add('title')
             ->add('overview')
-            ->add('poster_path')
+            ->add('poster_path', 
+                null, 
+                [
+                    'label' => 'Poster URL', 
+                    'attr' => ['placeholder' => $_ENV["TMDB_URL"] ]
+                ]
+            )
             ->add('release_date')
             ->add('created_at')
             ->add('updated_at')

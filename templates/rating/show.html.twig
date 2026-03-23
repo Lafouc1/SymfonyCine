@@ -12,6 +12,14 @@
                 <td>{{ rating.id }}</td>
             </tr>
             <tr>
+                <th>Movie</th>
+                <td>{{ rating.Movie.title }}</td>
+            </tr>
+            <tr>
+                <th>MovieLover</th>
+                <td>{{ rating.MovieLover.firstname }}</td>
+            </tr>
+            <tr>
                 <th>Rating</th>
                 <td>{{ rating.rating }}</td>
             </tr>
@@ -28,7 +36,10 @@
 
     <a href="{{ path('app_rating_index') }}">back to list</a>
 
+    {% if is_granted('ROLE_ADMIN') %}
+
     <a href="{{ path('app_rating_edit', {'id': rating.id}) }}">edit</a>
 
-    {{ include('rating/_delete_form.html.twig') }}
+    {% endif %}
+    
 {% endblock %}

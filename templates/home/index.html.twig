@@ -1,32 +1,43 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil{% endblock %}
+{% block title %}Accueil{% endblock %} 
 
 {% block body %}
     <div class="container mt-5">
-        {% if is_granted('ROLE_ADMIN') %}
-            <h1>Welcome, {{ app.user.firstname }} {{ app.user.lastname }}!</h1>
-            <ul class="mt-4">
-                <li><a class="btn btn-primary" href="{{ path('app_movie_index') }}">Movies</a></li>
-                <li><a class="btn btn-success" href="{{ path('app_movie_lover_index') }}">MovieLovers</a></li>
-                <li><a class="btn btn-info" href="{{ path('app_rating_index') }}">Ratings</a></li>
-                <li><a class="btn btn-danger" href="{{ path('app_logout') }}">Logout</a></li>
-            </ul>
-        {% elseif app.user %}
-            <h1>Welcome, {{ app.user.firstname }} {{ app.user.lastname }}!</h1>
-            <ul class="mt-4">
-                <li><a class="btn btn-primary" href="{{ path('app_movie_index') }}">Movies</a></li>
-                <li><a class="btn btn-info" href="{{ path('app_rating_index') }}">Ratings</a></li>
-                <li><a class="btn btn-danger" href="{{ path('app_logout') }}">Logout</a></li>
-            </ul>
-        {% else %}
-            <h1>Welcome to SymfonyCine!</h1>
-            <div class="mt-4">
-                <p>Have an account? <a href="{{ path('app_login') }}">login</a></p>
-                <p>No account yet? working in progress...</p>
+        {% if app.user %}
+            <h1 class="mb-4">Welcome, <span class="text-danger">{{ app.user.firstname }}</span> !</h1>
+            
+            {# La div ci-dessous gère l'espacement automatique #}
+            <div class="d-flex flex-wrap gap-3"> 
+                <a class="btn btn-cine" href="{{ path('app_movie_index') }}">
+                    <i class="fas fa-film me-2"></i> Movies
+                </a>
 
-            <li><a class="btn btn-primary" href="{{ path('app_movie_index') }}">Movies</a></li>
-        </ul>      
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a class="btn btn-cine" href="{{ path('app_movie_lover_index') }}">
+                        <i class="fas fa-users me-2"></i> MovieLovers
+                    </a>
+                {% endif %}
+
+                <a class="btn btn-cine" href="{{ path('app_rating_index') }}">
+                    <i class="fas fa-star me-2"></i> Ratings
+                </a>
+
+                <a class="btn btn-cine-outline btn-sm d-flex align-items-center" href="{{ path('app_logout') }}">
+                    <i class="fas fa-power-off me-2"></i> LOGOUT
+                </a>
+            </div>
+
+        {% else %}
+            <div class="text-center py-5">
+                <h1 class="display-4 fw-bold">Welcome to <span class="text-danger">SymfonyCinoche</span></h1>
+                <p class="lead">Your personal movie library.</p>
+                
+                <div class="mt-4 d-flex justify-content-center gap-3">
+                    <a class="btn btn-cine" href="{{ path('app_login') }}">Login</a>
+                    <a class="btn btn-cine-outline" href="{{ path('app_movie_index') }}">View Movies</a>
+                </div>
+            </div>
         {% endif %}
     </div>
 {% endblock %}
